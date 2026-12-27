@@ -12,16 +12,17 @@
 <meta property="og:title" content="التحويل بين الأنظمة (ثنائي - عشري - ست عشري)">
 <meta property="og:description" content="امتحان أونلاين من ٣٠ سؤالاً في التحويل بين الأنظمة - إعداد مستر أحمد محمد داود، أكاديمية داود.">
 <meta property="og:url" content="https://bayannelislam-web.github.io/conversion-quiz/">
-<meta property="og:image" content="https://bayannelislam-web.github.io/conversion-quiz/og-image.jpg">
-<meta property="og:image:secure_url" content="https://bayannelislam-web.github.io/conversion-quiz/og-image.jpg">
+<meta property="og:image" content="https://dawood-academy.vercel.app/conversion-quiz/og-conversion-quiz.jpg">
+<meta property="og:image:secure_url" content="https://dawood-academy.vercel.app/conversion-quiz/og-conversion-quiz.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="التحويل بين الأنظمة - مستر أحمد محمد داود - أكاديمية داود">
+<meta property="og:image:alt" content="اختبار التحويل بين الأنظمة - مستر أحمد محمد داود - أكاديمية داود">
+<meta property="og:url" content="https://dawood-academy.vercel.app/conversion-quiz">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="التحويل بين الأنظمة (ثنائي - عشري - ست عشري)">
+<meta name="twitter:title" content="اختبار التحويل بين الأنظمة (ثنائي - عشري - ست عشري)">
 <meta name="twitter:description" content="امتحان أونلاين من ٣٠ سؤالاً في التحويل بين الأنظمة - إعداد مستر أحمد محمد داود، أكاديمية داود.">
-<meta name="twitter:image" content="https://bayannelislam-web.github.io/conversion-quiz/og-image.jpg">
+<meta name="twitter:image" content="https://dawood-academy.vercel.app/conversion-quiz/og-conversion-quiz.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
@@ -46,6 +47,7 @@
   header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:0}
   .brand{display:flex;align-items:center;gap:10px}
   .emblem{width:42px;height:42px;display:block;flex:0 0 auto}
+  .brand-photo{width:44px;height:44px;border-radius:999px;object-fit:cover;object-position:50% 20%;flex:0 0 auto;display:block;border:2px solid var(--gold);background:#0b1f3a}
   .emblem svg{width:100%;height:100%;display:block;border-radius:9px}
   .brand-name{font-weight:700;font-size:16px;line-height:1.2}
   .brand-sub{font-size:13px;color:#cfd9e6;line-height:1.3}
@@ -118,6 +120,11 @@
   .rv-row .val{direction:ltr;unicode-bidi:embed;font-family:"Consolas","Courier New",monospace}
   .rv-row.bad{background:#fdeceb;color:#9a1c1c;border:1px solid #f6cdc9}
   .rv-row.ok{background:#e9f6ee;color:#1f6b45;border:1px solid #c6e6d3}
+  .rv-explain{margin-top:9px;background:#f4f7fc;border:1px dashed #c9d6e8;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.95;color:#25384f}
+  .rv-explain .ex-lead{font-weight:800;color:var(--navy);margin-bottom:4px}
+  .rv-explain .ex-work{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin:5px 0;font-size:13.5px;line-height:2.05}
+  .rv-explain .ex-why{color:#7a3410;font-weight:700;margin-top:4px}
+  .rv-explain bdi{unicode-bidi:isolate}
   .cert-card{
     background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;
     box-shadow:0 2px 10px rgba(11,31,58,.06);margin:16px 0;
@@ -152,6 +159,7 @@
 <header class="top">
   <div class="wrap">
     <div class="brand">
+      <img class="brand-photo" id="brandPhoto" alt="مستر أحمد محمد داود">
       <span class="emblem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dawood Academy">
   <rect width="64" height="64" rx="14" fill="#0b1f3a"/>
   <path d="M32 14 56 25 32 36 8 25Z" fill="#c9a227"/>
@@ -298,7 +306,8 @@ const T = {
   }
 };
 
-const CERT_IMAGE = "certificate.jpg";
+const ASSET_BASE = location.pathname.endsWith("/") ? location.pathname : location.pathname + "/";
+const CERT_IMAGE = ASSET_BASE + "certificate.jpg";
 const CERT_FONT = "'Cairo','Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif";
 
 function certDateText(){
@@ -475,6 +484,110 @@ function buildMessage(){
   return lines.join("\n");
 }
 
+// >>> EXPLAIN-CORE
+const HEXD = "0123456789ABCDEF";
+function toDecFrom(str, base){
+  const s = String(str).trim().toUpperCase();
+  let v = 0;
+  for (let i = 0; i < s.length; i++){
+    const d = HEXD.indexOf(s[i]);
+    if (d < 0 || d >= base) return NaN;
+    v = v * base + d;
+  }
+  return v;
+}
+function bd(t){ return '<bdi dir="ltr">' + t + '</bdi>'; }
+function baseLabel(base, ar){
+  if (base === 2) return ar ? "الثنائي" : "binary";
+  if (base === 16) return ar ? "الست عشري" : "hexadecimal";
+  return ar ? "العشري" : "decimal";
+}
+function explainPart(srcBase, srcStr, targetBase, correctStr, pickStr, lang){
+  const ar = lang === "ar";
+  const srcVal = toDecFrom(srcStr, srcBase);
+  const out = [];
+  if (srcBase === 10 && targetBase === 2){
+    let n = srcVal, rems = [], steps = [];
+    while (n > 0){
+      const q = Math.floor(n / 2), r = n % 2;
+      steps.push(bd(n + " ÷ 2 = " + q) + (ar ? " والباقي " : " remainder ") + bd(String(r)));
+      rems.push(r); n = q;
+    }
+    const bits = rems.slice().reverse().join("");
+    const shown = bits.length < 8 ? bits.padStart(8, "0") : bits;
+    out.push({ k:"lead", t: ar ? "بنقسم على 2 ونسجّل الباقي كل مرة:" : "Divide by 2 and keep the remainder each time:" });
+    out.push({ k:"work", t: steps.join(ar ? "، " : ", ") });
+    out.push({ k:"lead", t: (ar ? "نقرأ البواقي من تحت لفوق: " : "Read the remainders bottom-up: ") + bd(shown) + (ar ? "، وده " + bd(String(srcVal)) + " في الثنائي." : ", so " + bd(String(srcVal)) + " in binary is " + bd(shown) + ".") });
+  } else if (srcBase === 10 && targetBase === 16){
+    const q = Math.floor(srcVal / 16), r = srcVal % 16;
+    out.push({ k:"lead", t: ar ? "بنقسم على 16 وناخد الباقي:" : "Divide by 16 and take the remainder:" });
+    out.push({ k:"work", t: bd(srcVal + " ÷ 16 = " + q) + (ar ? " والباقي " : " remainder ") + bd(HEXD[r]) });
+    const head = q >= 10
+      ? (ar ? bd(String(q)) + " = " + bd(HEXD[q]) + " هو الرقم الأول" : bd(String(q)) + " = " + bd(HEXD[q]) + " is the first digit")
+      : (ar ? bd(String(q)) + " هو الرقم الأول" : bd(String(q)) + " is the first digit");
+    out.push({ k:"lead", t: (ar ? "الباقي " : "The remainder ") + bd(HEXD[r]) + (ar ? " هو الرقم الأخير، و " : " is the last digit, and ") + head + (ar ? "، فالناتج " : ", so the answer is ") + bd(correctStr) + "." });
+  } else if (srcBase === 2 && targetBase === 10){
+    const s = String(srcStr);
+    const places = [], terms = [];
+    for (let i = 0; i < s.length; i++){
+      const place = Math.pow(2, s.length - 1 - i);
+      places.push(place);
+      if (s[i] === "1") terms.push(place);
+    }
+    out.push({ k:"lead", t: (ar ? "قيمة كل مكان من الشمال: " : "Place values from the left: ") + bd(places.join(" ")) + (ar ? "؛ بنجمع قيم الأماكن اللي فيها 1:" : "; add the places that hold 1:") });
+    out.push({ k:"work", t: bd(terms.join(" + ")) + " = " + bd(String(srcVal)) });
+    out.push({ k:"lead", t: (ar ? "يعني " : "So ") + bd(s) + (ar ? " في العشري = " : " in decimal is ") + bd(String(srcVal)) + "." });
+  } else if (srcBase === 2 && targetBase === 16){
+    const s = String(srcStr);
+    const groups = [];
+    for (let i = s.length; i > 0; i -= 4) groups.unshift(s.slice(Math.max(0, i - 4), i));
+    const digits = groups.map(g => HEXD[parseInt(g, 2)]);
+    out.push({ k:"lead", t: ar ? "بنقسّم البتات أربعة أربعة من اليمين، وكل أربعة = رقم ست عشري واحد:" : "Split the bits into fours from the right; each four is one hex digit:" });
+    out.push({ k:"work", t: bd(groups.join(" ")) + " → " + bd(digits.join(" ")) });
+    out.push({ k:"lead", t: (ar ? "فالناتج " : "So the answer is ") + bd(correctStr) + "." });
+  } else if (srcBase === 16 && targetBase === 2){
+    const s = String(srcStr).toUpperCase();
+    const pairs = [];
+    for (let i = 0; i < s.length; i++){
+      pairs.push(bd(s[i]) + " = " + bd(HEXD.indexOf(s[i]).toString(2).padStart(4, "0")));
+    }
+    out.push({ k:"lead", t: ar ? "كل رقم ست عشري = أربع بتات:" : "Each hex digit is four bits:" });
+    out.push({ k:"work", t: pairs.join(ar ? "، " : ", ") });
+    out.push({ k:"lead", t: (ar ? "فالناتج " : "So the answer is ") + bd(correctStr) + "." });
+  } else if (srcBase === 16 && targetBase === 10){
+    const s = String(srcStr).toUpperCase();
+    const terms = [];
+    for (let i = 0; i < s.length; i++){
+      const d = HEXD.indexOf(s[i]);
+      const place = Math.pow(16, s.length - 1 - i);
+      terms.push((d >= 10 ? bd(HEXD[d]) + " (" + d + ") × " + place : bd(String(d) + " × " + place)));
+    }
+    out.push({ k:"lead", t: ar ? "بنضرب كل رقم في قيمة مكانه ونجمع:" : "Multiply each digit by its place value and add:" });
+    out.push({ k:"work", t: terms.join(" + ") + " = " + bd(String(srcVal)) });
+    out.push({ k:"lead", t: (ar ? "يعني " : "So ") + bd(s) + (ar ? " في العشري = " : " in decimal is ") + bd(String(srcVal)) + "." });
+  }
+  if (pickStr !== null && pickStr !== undefined && String(pickStr) !== String(correctStr)){
+    const hisVal = toDecFrom(pickStr, targetBase);
+    if (targetBase === 10){
+      out.push({ k:"why", t: (ar ? "إجابتك " : "Your answer ") + bd(String(pickStr)) + (ar ? "، والصح " : ", the correct one is ") + bd(String(srcVal)) + (ar ? "، الفرق بينهم " : ", a difference of ") + bd(String(Math.abs(srcVal - hisVal))) + "." });
+    } else {
+      out.push({ k:"why", t: (ar ? "إجابتك " : "Your answer ") + bd(String(pickStr)) + (ar ? " معناها " : " means ") + bd(String(hisVal)) + (ar ? " في النظام العشري، والعدد المطلوب " : " in decimal, but the number asked for is ") + bd(String(srcVal)) + (ar ? " في العشري، فالإجابة الصح " : " in decimal, so the correct answer is ") + bd(String(correctStr)) + "." });
+      if (String(pickStr).toUpperCase() === String(srcVal)){
+        out.push({ k:"why", t: (ar ? "كتبت رقم العدد العشري زي ما هو، لكن " : "You wrote the decimal digits as they are, but ") + bd(String(pickStr)) + (ar ? " في النظام " + baseLabel(targetBase, ar) + " معناها " : " in " + baseLabel(targetBase, ar) + " means ") + bd(String(hisVal)) + (ar ? "، مش " : ", not ") + bd(String(srcVal)) + "." });
+      }
+    }
+  }
+  return out;
+}
+// <<< EXPLAIN-CORE
+
+function explainBlock(q, p, pickStr, lang){
+  const opts = lang === "ar" ? p.options : p.options_en;
+  const lines = explainPart(q.src_base, q.number, p.base, opts[p.correct], pickStr, lang);
+  if (!lines.length) return "";
+  return '<div class="rv-explain">' + lines.map(l => '<div class="ex-' + l.k + '">' + l.t + '</div>').join('') + '</div>';
+}
+
 function renderReview(){
   const wrong = [];
   DATA.forEach((q, i) => {
@@ -493,7 +606,10 @@ function renderReview(){
       const ok = mine === p.correct;
       html += '<div class="rv-part"><div class="rv-label">' + t().toBase(BASES[lang][p.base]) + '</div>';
       html += '<div class="rv-row ' + (ok ? 'ok' : 'bad') + '"><span>' + t().yourAnswer + '</span><span class="val">' + (mine === null ? t().msgNone : opts[mine]) + '</span></div>';
-      if (!ok) html += '<div class="rv-row ok"><span>' + t().correctAnswer + '</span><span class="val">' + opts[p.correct] + '</span></div>';
+      if (!ok){
+        html += '<div class="rv-row ok"><span>' + t().correctAnswer + '</span><span class="val">' + opts[p.correct] + '</span></div>';
+        html += explainBlock(q, p, mine === null ? null : opts[mine], lang);
+      }
       html += '</div>';
     });
     html += '</div>';
@@ -576,7 +692,7 @@ $("nextBtn").addEventListener("click", () => {
 $("printBtn").addEventListener("click", () => window.print());
 
 applyStatic();
+document.getElementById("brandPhoto").src = ASSET_BASE + "teacher-avatar.jpg";
 </script>
 </body>
 </html>
-
