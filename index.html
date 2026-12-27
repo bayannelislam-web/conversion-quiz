@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>اختبار التحويل بين الأنظمة - أكاديمية داود</title>
+<meta name="description" content="امتحان أونلاين من ٣٠ سؤالاً في التحويل بين الأنظمة الثنائي والعشري والست عشري - إعداد مستر أحمد محمد داود، أكاديمية داود.">
+<title>التحويل بين الأنظمة (ثنائي - عشري - ست عشري) | أكاديمية داود</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أكاديمية داود">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="التحويل بين الأنظمة (ثنائي - عشري - ست عشري)">
+<meta property="og:description" content="امتحان أونلاين من ٣٠ سؤالاً في التحويل بين الأنظمة - إعداد مستر أحمد محمد داود، أكاديمية داود.">
+<meta property="og:url" content="https://bayannelislam-web.github.io/conversion-quiz/">
+<meta property="og:image" content="https://bayannelislam-web.github.io/conversion-quiz/og-image.jpg">
+<meta property="og:image:secure_url" content="https://bayannelislam-web.github.io/conversion-quiz/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="التحويل بين الأنظمة - مستر أحمد محمد داود - أكاديمية داود">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="التحويل بين الأنظمة (ثنائي - عشري - ست عشري)">
+<meta name="twitter:description" content="امتحان أونلاين من ٣٠ سؤالاً في التحويل بين الأنظمة - إعداد مستر أحمد محمد داود، أكاديمية داود.">
+<meta name="twitter:image" content="https://bayannelislam-web.github.io/conversion-quiz/og-image.jpg">
 <style>
   :root{
     --navy:#0b1f3a; --navy2:#16324f; --gold:#c9a227; --gold2:#e0b83a;
@@ -87,6 +104,17 @@
   .banner{background:#e8f6ee;border:1.5px solid #bfe3cf;color:var(--ok);border-radius:13px;padding:12px 14px;font-weight:700;margin-bottom:14px}
   .score{font-size:18px;font-weight:700;margin:4px 0 10px}
   .under{background:#fff4ec;border:1.5px solid #f3cdb0;color:var(--warn);border-radius:13px;padding:14px;margin:12px 0}
+  .cheer{font-size:20px;font-weight:800;color:var(--navy);margin-top:8px}
+  .review h3{margin:0 0 4px;font-size:20px;color:var(--navy)}
+  .rv-item{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:#fbfcfe}
+  .rv-q{font-weight:700;font-size:17px;display:flex;gap:9px;align-items:center;margin-bottom:6px}
+  .rv-n{background:var(--navy);color:#fff;border-radius:999px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto}
+  .rv-part{margin-top:10px}
+  .rv-label{font-size:14px;color:var(--muted);font-weight:700;margin-bottom:4px}
+  .rv-row{display:flex;justify-content:space-between;gap:10px;padding:7px 11px;border-radius:8px;font-size:15px;margin-top:5px;font-weight:700}
+  .rv-row .val{direction:ltr;unicode-bidi:embed;font-family:"Consolas","Courier New",monospace}
+  .rv-row.bad{background:#fdeceb;color:#9a1c1c;border:1px solid #f6cdc9}
+  .rv-row.ok{background:#e9f6ee;color:#1f6b45;border:1px solid #c6e6d3}
   .cert{
     background:linear-gradient(180deg,#fffdf7,#fdf6e6);border:3px double var(--gold);
     border-radius:16px;padding:10px;margin:16px 0;
@@ -197,8 +225,9 @@
         <button class="btn ghost" id="printBtn" type="button">اطبع الشهادة</button>
       </div>
     </div>
+    <div id="reviewWrap" class="no-print"></div>
     <div id="certWrap"></div>
-    <div class="under" id="underBox"></div>
+    <div class="under no-print" id="underBox"></div>
   </section>
 </div>
 
@@ -212,6 +241,7 @@ const MSG_BASE = { bin:"ثنائي", hex:"ست عشري", dec:"عشري" };
 const T = {
   ar:{
     academy:"أكاديمية داود", teacher:"مستر أحمد محمد داود",
+    pageTitle:"التحويل بين الأنظمة (ثنائي - عشري - ست عشري) | أكاديمية داود",
     startTitle:"اختبار التحويل بين الأنظمة",
     startLead:"٣٠ سؤالاً في التحويل بين الأنظمة الثنائي والعشري والست عشري.",
     startCardTitle:"قبل ما تبدأ",
@@ -229,7 +259,10 @@ const T = {
     sentBanner:"تم إرسال النتيجة", sentBody:"اتفتح واتساب برسالة فيها اسمك ورقمك وإجاباتك، ابعتها لمستر أحمد. لو الواتساب مفتحش، اضغط الزرار الأخضر.",
     waBtn:"افتح واتساب وابعت الرسالة", printBtn:"اطبع الشهادة",
     score:(c,t,p)=>"نتيجتك: "+c+" من "+t+" ("+p+"٪)",
-    underTitle:"النتيجة اتبعتت", under:"تم إرسال النتيجة، ودرجتك أقل من ٨٠٪، فمفيش شهادة المرة دي.",
+    underTitle:"النتيجة اتبعتت", under:"درجتك أقل من ٨٠٪، فمفيش شهادة المرة دي.",
+    cheer:"«يعني إيه، في امتحان جاي إن شاء الله»",
+    reviewTitle:"راجع إجاباتك", reviewSub:(n)=>"الأسئلة اللي إجابتها غلط: "+n+" من "+DATA.length,
+    yourAnswer:"إجابتك", correctAnswer:"الإجابة الصح",
     certKicker:"Daoud Academy", certTitle:"شهادة تقدير", certLead:"تشهد أكاديمية داود بأن",
     certDone:"قد اجتاز اختبار", certExam:"التحويل بين الأنظمة (ثنائي - عشري - ست عشري)",
     certScore:(p)=>"بنتيجة "+p+"٪", certDate:(d)=>"التاريخ: "+d,
@@ -237,6 +270,7 @@ const T = {
   },
   en:{
     academy:"Daoud Academy", teacher:"Mr. Ahmed Mohamed Daoud",
+    pageTitle:"Number Base Conversion (Binary - Decimal - Hexadecimal) | Daoud Academy",
     startTitle:"Number Base Conversion Test",
     startLead:"30 questions on converting between binary, decimal and hexadecimal.",
     startCardTitle:"Before you start",
@@ -254,7 +288,10 @@ const T = {
     sentBanner:"Result sent", sentBody:"WhatsApp opened with a message carrying your name, your number and your answers. Send it to Mr. Ahmed. If WhatsApp did not open, press the green button.",
     waBtn:"Open WhatsApp and send", printBtn:"Print certificate",
     score:(c,t,p)=>"Your score: "+c+" of "+t+" ("+p+"%)",
-    underTitle:"Result sent", under:"The result has been sent. Your score is under 80%, so there is no certificate this time.",
+    underTitle:"Result sent", under:"Your score is under 80%, so there is no certificate this time.",
+    cheer:"Never mind - there is another exam coming, God willing.",
+    reviewTitle:"Review your answers", reviewSub:(n)=>"Questions answered wrong: "+n+" of "+DATA.length,
+    yourAnswer:"Your answer", correctAnswer:"Correct answer",
     certKicker:"Daoud Academy", certTitle:"Certificate of Achievement", certLead:"This certifies that",
     certDone:"has passed the test", certExam:"Number Base Conversion (binary - decimal - hexadecimal)",
     certScore:(p)=>"with a score of "+p+"%", certDate:(d)=>"Date: "+d,
@@ -274,7 +311,7 @@ function t(){ return T[lang]; }
 function applyStatic(){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = t().startTitle + " - " + t().academy;
+  document.title = t().pageTitle;
   $("langBtn").textContent = lang === "ar" ? "English" : "العربية";
   const map = {
     startTitle:"startTitle", startLead:"startLead", startCardTitle:"startCardTitle",
@@ -360,6 +397,32 @@ function buildMessage(){
   return lines.join("\n");
 }
 
+function renderReview(){
+  const wrong = [];
+  DATA.forEach((q, i) => {
+    const bad = q.parts.some((p, pi) => answers[i][pi] !== p.correct);
+    if (bad) wrong.push(i);
+  });
+  if (!wrong.length) return "";
+  let html = '<div class="card review"><h3>' + t().reviewTitle + '</h3>';
+  html += '<p class="muted" style="margin:0">' + t().reviewSub(wrong.length) + '</p>';
+  wrong.forEach(i => {
+    const q = DATA[i];
+    html += '<div class="rv-item"><div class="rv-q"><span class="rv-n">' + (i + 1) + '</span>' + (lang === "ar" ? q.head_ar : q.head_en) + '</div>';
+    q.parts.forEach((p, pi) => {
+      const opts = lang === "ar" ? p.options : p.options_en;
+      const mine = answers[i][pi];
+      const ok = mine === p.correct;
+      html += '<div class="rv-part"><div class="rv-label">' + t().toBase(BASES[lang][p.base]) + '</div>';
+      html += '<div class="rv-row ' + (ok ? 'ok' : 'bad') + '"><span>' + t().yourAnswer + '</span><span class="val">' + (mine === null ? t().msgNone : opts[mine]) + '</span></div>';
+      if (!ok) html += '<div class="rv-row ok"><span>' + t().correctAnswer + '</span><span class="val">' + opts[p.correct] + '</span></div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+  return html + '</div>';
+}
+
 function showResult(openWa){
   const s = score();
   const msg = buildMessage();
@@ -388,9 +451,10 @@ function showResult(openWa){
   } else {
     $("certWrap").innerHTML = "";
     $("underBox").style.display = "";
-    $("underBox").innerHTML = "<b>" + t().underTitle + "</b><br>" + t().under;
+    $("underBox").innerHTML = "<b>" + t().under + "</b><div class=\"cheer\">" + t().cheer + "</div>";
     $("printBtn").style.display = "none";
   }
+  $("reviewWrap").innerHTML = renderReview();
   $("quizView").hidden = true;
   $("resultView").hidden = false;
   done = true;
