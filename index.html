@@ -22,6 +22,9 @@
 <meta name="twitter:title" content="التحويل بين الأنظمة (ثنائي - عشري - ست عشري)">
 <meta name="twitter:description" content="امتحان أونلاين من ٣٠ سؤالاً في التحويل بين الأنظمة - إعداد مستر أحمد محمد داود، أكاديمية داود.">
 <meta name="twitter:image" content="https://bayannelislam-web.github.io/conversion-quiz/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#0b1f3a; --navy2:#16324f; --gold:#c9a227; --gold2:#e0b83a;
@@ -115,39 +118,33 @@
   .rv-row .val{direction:ltr;unicode-bidi:embed;font-family:"Consolas","Courier New",monospace}
   .rv-row.bad{background:#fdeceb;color:#9a1c1c;border:1px solid #f6cdc9}
   .rv-row.ok{background:#e9f6ee;color:#1f6b45;border:1px solid #c6e6d3}
-  .cert{
-    background:linear-gradient(180deg,#fffdf7,#fdf6e6);border:3px double var(--gold);
-    border-radius:16px;padding:10px;margin:16px 0;
+  .cert-card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;
+    box-shadow:0 2px 10px rgba(11,31,58,.06);margin:16px 0;
   }
-  .cert-inner{border:1.5px solid var(--navy);border-radius:10px;padding:22px 18px;text-align:center;position:relative}
-  .cert-inner:before,.cert-inner:after{
-    content:"";position:absolute;width:26px;height:26px;border:3px solid var(--gold);
-  }
-  .cert-inner:before{top:8px;inset-inline-start:8px;border-inline-end:none;border-bottom:none}
-  .cert-inner:after{bottom:8px;inset-inline-end:8px;border-inline-start:none;border-top:none}
-  .cert-top{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--navy);font-weight:700}
-  .cert-top .emblem{width:34px;height:34px}
-  .cert h2{font-size:26px;margin:10px 0 2px;color:var(--navy);letter-spacing:.5px}
-  .cert .kicker{color:var(--gold);font-size:13px;letter-spacing:3px;text-transform:uppercase}
-  .cert-lead{color:var(--muted);margin:12px 0 2px;font-size:15px}
-  .cert-name{font-size:26px;font-weight:800;color:var(--navy);margin:2px 0;border-bottom:1.5px dashed var(--gold);display:inline-block;padding:0 18px 4px}
-  .cert-exam{font-size:18px;font-weight:700;margin:2px 0}
-  .cert-score{font-size:20px;font-weight:800;color:var(--gold);margin:8px 0 0}
-  .cert-foot{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-size:14px;color:var(--navy);font-weight:600;flex-wrap:wrap}
+  .dawood-cert{position:relative;width:100%;max-width:40rem;margin:0 auto;container-type:inline-size;aspect-ratio:1491/1055;direction:ltr;border-radius:14px;overflow:hidden;background:#eef5fc}
+  .dawood-cert img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .dawood-cert span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-weight:800;color:#0b2a5b;line-height:1.2;direction:rtl;font-family:"Cairo","Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif}
+  .dawood-cert span.cert-ltr{direction:ltr;background:#ecf5fe;box-shadow:0 0 0.4cqw 0.25cqw #ecf5fe;padding:0 0.15cqw;font-weight:700}
+  .cert-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .cert-actions .btn{flex:1;text-align:center}
   .muted{color:var(--muted);font-size:14px}
   @media (max-width:480px){
     body{font-size:16px}
     h1{font-size:20px}
     .prompt{font-size:18px}
-    .cert-name{font-size:22px}
-    .cert h2{font-size:22px}
   }
   @media print{
     body{background:#fff}
     header.top,.no-print{display:none !important}
     .wrap{max-width:none;padding:0}
-    .cert{margin:0;box-shadow:none}
     .card{border:none;box-shadow:none}
+    body *{visibility:hidden}
+    .dawood-cert,.dawood-cert *{visibility:visible}
+    .dawood-cert{position:absolute;top:0;left:0;right:0;max-width:100%;border-radius:0}
+    .dawood-cert,.dawood-cert *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .dawood-cert img{position:absolute}
+    @page{size:landscape;margin:0}
   }
 </style>
 </head>
@@ -258,6 +255,7 @@ const T = {
     toBase:(l)=>"إلى النظام "+l, sub:"اختار التحويل الصحيح لكل نظام.",
     sentBanner:"تم إرسال النتيجة", sentBody:"اتفتح واتساب برسالة فيها اسمك ورقمك وإجاباتك، ابعتها لمستر أحمد. لو الواتساب مفتحش، اضغط الزرار الأخضر.",
     waBtn:"افتح واتساب وابعت الرسالة", printBtn:"اطبع الشهادة",
+    saveCertBtn:"احفظ الشهادة كصورة", certAlt:"شهادة اجتياز الامتحان",
     score:(c,t,p)=>"نتيجتك: "+c+" من "+t+" ("+p+"٪)",
     underTitle:"النتيجة اتبعتت", under:"درجتك أقل من ٨٠٪، فمفيش شهادة المرة دي.",
     cheer:"«يعني إيه، في امتحان جاي إن شاء الله»",
@@ -287,6 +285,7 @@ const T = {
     toBase:(l)=>"To "+l.toLowerCase(), sub:"Choose the correct conversion for each system.",
     sentBanner:"Result sent", sentBody:"WhatsApp opened with a message carrying your name, your number and your answers. Send it to Mr. Ahmed. If WhatsApp did not open, press the green button.",
     waBtn:"Open WhatsApp and send", printBtn:"Print certificate",
+    saveCertBtn:"Save as image", certAlt:"Certificate of exam completion",
     score:(c,t,p)=>"Your score: "+c+" of "+t+" ("+p+"%)",
     underTitle:"Result sent", under:"Your score is under 80%, so there is no certificate this time.",
     cheer:"Never mind - there is another exam coming, God willing.",
@@ -298,6 +297,85 @@ const T = {
     msgTitle:"Number Base Conversion test result", msgName:"Name", msgPhone:"Mobile", msgScore:"Score", msgAns:"Answers", msgNone:"—"
   }
 };
+
+const CERT_IMAGE = "certificate.jpg";
+const CERT_FONT = "'Cairo','Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif";
+
+function certDateText(){
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  return p(d.getDate()) + " / " + p(d.getMonth() + 1) + " / " + d.getFullYear();
+}
+
+function certTitleSize(title){
+  if (typeof document === "undefined") return 31;
+  const c = document.createElement("canvas").getContext("2d");
+  if (!c) return 31;
+  let fs = 31;
+  while (fs > 16){
+    c.font = "800 " + fs + "px " + CERT_FONT;
+    if (c.measureText(title).width <= 500) break;
+    fs -= 1;
+  }
+  return fs;
+}
+
+function certNameSize(name){
+  if (typeof document === "undefined") return 40;
+  const c = document.createElement("canvas").getContext("2d");
+  if (!c) return 40;
+  let fs = 40;
+  while (fs > 20){
+    c.font = "800 " + fs + "px " + CERT_FONT;
+    if (c.measureText(name).width <= 560) break;
+    fs -= 1;
+  }
+  return fs;
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, (ch) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
+}
+
+function downloadCertificate(studentName, examName, percent){
+  const img = new Image();
+  img.onload = () => {
+    const k = img.width / 1274;
+    const canvas = document.createElement("canvas");
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const g = canvas.getContext("2d");
+    if (!g) return;
+    g.drawImage(img, 0, 0);
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillStyle = "#0b2a5b";
+    g.direction = "rtl";
+    g.font = "800 " + (certNameSize(studentName) * k) + "px " + CERT_FONT;
+    g.fillText(studentName, 655 * k, 481 * k);
+    g.font = "800 " + (certTitleSize(examName) * k) + "px " + CERT_FONT;
+    g.fillText(examName, 600 * k, 600 * k);
+    g.direction = "ltr";
+    g.font = "800 " + (40 * k) + "px " + CERT_FONT;
+    g.fillText(percent, 672 * k, 704 * k);
+    const dt = certDateText();
+    g.font = "700 " + (21 * k) + "px " + CERT_FONT;
+    const w = g.measureText(dt).width;
+    g.save();
+    g.fillStyle = "#ecf5fe";
+    g.shadowColor = "#ecf5fe";
+    g.shadowBlur = 5 * k;
+    g.fillRect(1002 * k - w / 2 - 2 * k, 817 * k - 15 * k, w + 4 * k, 30 * k);
+    g.restore();
+    g.fillStyle = "#0b2a5b";
+    g.fillText(dt, 1002 * k, 817 * k);
+    const a = document.createElement("a");
+    a.href = canvas.toDataURL("image/png");
+    a.download = "certificate.png";
+    a.click();
+  };
+  img.src = CERT_IMAGE;
+}
 
 let lang = "ar";
 let student = { name:"", phone:"" };
@@ -431,21 +509,21 @@ function showResult(openWa){
   $("sentBanner").textContent = t().sentBanner;
   $("sentBody").textContent = t().sentBody;
   $("scoreLine").textContent = t().score(s.correct, s.total, s.pct);
-  const d = new Date();
-  const dateStr = lang === "ar" ? d.toLocaleDateString("ar-EG-u-nu-latn") : d.toLocaleDateString("en-GB");
   if (s.pct >= 80){
+    const nameSize = certNameSize(student.name);
+    const examSize = certTitleSize(t().certExam);
     $("certWrap").innerHTML =
-      '<div class="cert" id="cert"><div class="cert-inner">' +
-      '<div class="cert-top"><span class="emblem">' + EMBLEM + '</span><span>' + t().academy + '</span></div>' +
-      '<div class="kicker">' + t().certKicker + '</div>' +
-      '<h2>' + t().certTitle + '</h2>' +
-      '<p class="cert-lead">' + t().certLead + '</p>' +
-      '<div class="cert-name">' + student.name + '</div>' +
-      '<p class="cert-lead">' + t().certDone + '</p>' +
-      '<div class="cert-exam">' + t().certExam + '</div>' +
-      '<div class="cert-score">' + t().certScore(s.pct) + '</div>' +
-      '<div class="cert-foot"><span>' + t().certDate(dateStr) + '</span><span>' + t().teacher + '</span></div>' +
-      '</div></div>';
+      '<div class="cert-card">' +
+      '<div class="dawood-cert" id="dawood-cert">' +
+      '<img src="' + CERT_IMAGE + '" alt="' + escapeHtml(t().certAlt) + '">' +
+      '<span style="left:51.4%;top:53.3%;font-size:' + (nameSize / 1274 * 100) + 'cqw">' + escapeHtml(student.name) + '</span>' +
+      '<span style="left:47.1%;top:66.5%;font-size:' + (examSize / 1274 * 100) + 'cqw">' + escapeHtml(t().certExam) + '</span>' +
+      '<span class="cert-ltr" dir="ltr" style="left:52.7%;top:78%;font-size:' + (40 / 1274 * 100) + 'cqw">' + s.pct + '</span>' +
+      '<span class="cert-ltr" dir="ltr" style="left:78.6%;top:90.6%;font-size:' + (21 / 1274 * 100) + 'cqw">' + certDateText() + '</span>' +
+      '</div>' +
+      '<div class="cert-actions no-print"><button class="btn gold" type="button" id="saveCertBtn">' + t().saveCertBtn + '</button></div>' +
+      '</div>';
+    document.getElementById("saveCertBtn").addEventListener("click", () => downloadCertificate(student.name, t().certExam, String(s.pct)));
     $("underBox").style.display = "none";
     $("printBtn").style.display = "";
   } else {
@@ -501,3 +579,4 @@ applyStatic();
 </script>
 </body>
 </html>
+
