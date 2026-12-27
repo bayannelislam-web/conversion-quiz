@@ -581,9 +581,11 @@ function explainPart(srcBase, srcStr, targetBase, correctStr, pickStr, lang){
 }
 // <<< EXPLAIN-CORE
 
+const BASE_NUM = { bin: 2, hex: 16, dec: 10 };
+
 function explainBlock(q, p, pickStr, lang){
   const opts = lang === "ar" ? p.options : p.options_en;
-  const lines = explainPart(q.src_base, q.number, p.base, opts[p.correct], pickStr, lang);
+  const lines = explainPart(q.src_base, q.number, BASE_NUM[p.base], opts[p.correct], pickStr, lang);
   if (!lines.length) return "";
   return '<div class="rv-explain">' + lines.map(l => '<div class="ex-' + l.k + '">' + l.t + '</div>').join('') + '</div>';
 }
