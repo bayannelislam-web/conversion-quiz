@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>اختبار التحويل بين الأنظمة - أكاديمية داود</title>
+<style>
+  :root{
+    --navy:#0b1f3a; --navy2:#16324f; --gold:#c9a227; --gold2:#e0b83a;
+    --bg:#eef2f8; --card:#ffffff; --ink:#14263d; --muted:#5c6f88; --line:#dbe3ee;
+    --ok:#1f7a4d; --warn:#9a3412;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;
+    font-size:17px; line-height:1.6; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+  header.top{
+    background:var(--navy); color:#fff; border-bottom:4px solid var(--gold);
+    padding:12px 0;
+  }
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:0}
+  .brand{display:flex;align-items:center;gap:10px}
+  .emblem{width:42px;height:42px;display:block;flex:0 0 auto}
+  .emblem svg{width:100%;height:100%;display:block;border-radius:9px}
+  .brand-name{font-weight:700;font-size:16px;line-height:1.2}
+  .brand-sub{font-size:13px;color:#cfd9e6;line-height:1.3}
+  .lang{
+    background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);
+    border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;font-family:inherit;
+  }
+  .lang:hover{background:rgba(255,255,255,.12)}
+  h1{font-size:23px;margin:18px 0 6px;line-height:1.35}
+  .lead{color:var(--muted);margin:0 0 16px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px;box-shadow:0 2px 10px rgba(11,31,58,.06);margin-bottom:16px;
+  }
+  .card h2{margin:0 0 8px;font-size:19px}
+  ul.rules{margin:8px 0 0;padding-inline-start:20px;color:var(--muted);font-size:15px}
+  ul.rules li{margin:4px 0}
+  label.field{display:block;margin:14px 0 0;font-weight:600;font-size:15px}
+  label.field input{
+    display:block;width:100%;margin-top:6px;padding:12px 14px;font-size:17px;font-family:inherit;
+    border:1.5px solid var(--line);border-radius:11px;background:#fbfcfe;color:var(--ink);
+  }
+  label.field input:focus{outline:none;border-color:var(--gold);background:#fff}
+  .btn{
+    display:inline-block;border:none;border-radius:12px;padding:14px 22px;font-size:17px;
+    font-family:inherit;font-weight:700;cursor:pointer;background:var(--navy);color:#fff;
+  }
+  .btn:hover{background:var(--navy2)}
+  .btn.gold{background:var(--gold);color:#20180a}
+  .btn.gold:hover{background:var(--gold2)}
+  .btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+  .btn.wa{background:#25d366;color:#08331a}
+  .btn.wa:hover{background:#1fbe5b}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  .err{color:var(--warn);font-size:15px;margin-top:10px;display:none}
+  .err.show{display:block}
+  .progress{height:9px;background:#e3e9f2;border-radius:999px;overflow:hidden;margin:2px 0 14px}
+  .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0}
+  .qmeta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px}
+  .prompt{font-size:20px;font-weight:700;margin:6px 0 2px}
+  .prompt .plabel{color:var(--navy)}
+  .prompt .num{
+    display:inline-block;direction:ltr;unicode-bidi:embed;letter-spacing:1px;
+    font-family:"Consolas","Courier New",monospace;background:#f2f6fc;border:1px solid var(--line);
+    border-radius:8px;padding:1px 9px;margin-inline-start:6px;
+  }
+  .qsub{color:var(--muted);font-size:15px;margin:0 0 8px}
+  fieldset{border:1.5px solid var(--line);border-radius:13px;margin:14px 0 0;padding:6px 12px 12px}
+  legend{font-weight:700;font-size:15px;color:var(--navy);padding:0 6px}
+  .opt{
+    display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;
+    border:1.5px solid var(--line);margin-top:8px;cursor:pointer;background:#fbfcfe;
+  }
+  .opt:hover{border-color:var(--gold)}
+  .opt input{width:20px;height:20px;accent-color:var(--navy);margin:0;flex:0 0 auto}
+  .opt .val{direction:ltr;unicode-bidi:embed;font-family:"Consolas","Courier New",monospace;font-size:17px}
+  .opt.sel{border-color:var(--navy);background:#f0f4fb}
+  .banner{background:#e8f6ee;border:1.5px solid #bfe3cf;color:var(--ok);border-radius:13px;padding:12px 14px;font-weight:700;margin-bottom:14px}
+  .score{font-size:18px;font-weight:700;margin:4px 0 10px}
+  .under{background:#fff4ec;border:1.5px solid #f3cdb0;color:var(--warn);border-radius:13px;padding:14px;margin:12px 0}
+  .cert{
+    background:linear-gradient(180deg,#fffdf7,#fdf6e6);border:3px double var(--gold);
+    border-radius:16px;padding:10px;margin:16px 0;
+  }
+  .cert-inner{border:1.5px solid var(--navy);border-radius:10px;padding:22px 18px;text-align:center;position:relative}
+  .cert-inner:before,.cert-inner:after{
+    content:"";position:absolute;width:26px;height:26px;border:3px solid var(--gold);
+  }
+  .cert-inner:before{top:8px;inset-inline-start:8px;border-inline-end:none;border-bottom:none}
+  .cert-inner:after{bottom:8px;inset-inline-end:8px;border-inline-start:none;border-top:none}
+  .cert-top{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--navy);font-weight:700}
+  .cert-top .emblem{width:34px;height:34px}
+  .cert h2{font-size:26px;margin:10px 0 2px;color:var(--navy);letter-spacing:.5px}
+  .cert .kicker{color:var(--gold);font-size:13px;letter-spacing:3px;text-transform:uppercase}
+  .cert-lead{color:var(--muted);margin:12px 0 2px;font-size:15px}
+  .cert-name{font-size:26px;font-weight:800;color:var(--navy);margin:2px 0;border-bottom:1.5px dashed var(--gold);display:inline-block;padding:0 18px 4px}
+  .cert-exam{font-size:18px;font-weight:700;margin:2px 0}
+  .cert-score{font-size:20px;font-weight:800;color:var(--gold);margin:8px 0 0}
+  .cert-foot{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-size:14px;color:var(--navy);font-weight:600;flex-wrap:wrap}
+  .muted{color:var(--muted);font-size:14px}
+  @media (max-width:480px){
+    body{font-size:16px}
+    h1{font-size:20px}
+    .prompt{font-size:18px}
+    .cert-name{font-size:22px}
+    .cert h2{font-size:22px}
+  }
+  @media print{
+    body{background:#fff}
+    header.top,.no-print{display:none !important}
+    .wrap{max-width:none;padding:0}
+    .cert{margin:0;box-shadow:none}
+    .card{border:none;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="emblem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dawood Academy">
+  <rect width="64" height="64" rx="14" fill="#0b1f3a"/>
+  <path d="M32 14 56 25 32 36 8 25Z" fill="#c9a227"/>
+  <path d="M18 29v11c0 4.4 6.3 8 14 8s14-3.6 14-8V29l-14 6.5Z" fill="#e0b83a" opacity=".92"/>
+  <path d="M54 26v13" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="54" cy="42" r="3" fill="#c9a227"/>
+</svg></span>
+      <div>
+        <div class="brand-name" data-i18n="academy">أكاديمية داود</div>
+        <div class="brand-sub" data-i18n="teacher">مستر أحمد محمد داود</div>
+      </div>
+    </div>
+    <button class="lang" id="langBtn" type="button">English</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- START -->
+  <section id="startView">
+    <h1 id="startTitle">اختبار التحويل بين الأنظمة</h1>
+    <p class="lead" id="startLead">٣٠ سؤالاً في التحويل بين الأنظمة الثنائي والعشري والست عشري.</p>
+    <div class="card">
+      <h2 id="startCardTitle">قبل ما تبدأ</h2>
+      <ul class="rules">
+        <li id="rule1">٣٠ سؤالاً، وكل سؤال فيه اختياران: واحد لكل نظام مطلوب التحويل إليه.</li>
+        <li id="rule2">اكتب اسمك ورقم موبايلك، والنتيجة تتبعت لمستر أحمد على واتساب في آخر الاختبار.</li>
+        <li id="rule3">مفيش تصحيح ولا درجة ولا شرح أثناء الحل. النتيجة تظهر في آخر الاختبار بس.</li>
+        <li id="rule4">٨٠٪ أو أكتر = شهادة.</li>
+      </ul>
+      <label class="field" for="nameInput"><span id="nameLabel">الاسم</span>
+        <input id="nameInput" type="text" autocomplete="name" placeholder="اكتب اسمك">
+      </label>
+      <label class="field" for="phoneInput"><span id="phoneLabel">رقم الموبايل</span>
+        <input id="phoneInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+      </label>
+      <div class="err" id="startErr"></div>
+      <div class="row">
+        <button class="btn gold" id="startBtn" type="button">ابدأ الاختبار</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quizView" hidden>
+    <div class="card">
+      <div class="qmeta">
+        <span id="qCounter"></span>
+        <span id="qAnswered"></span>
+      </div>
+      <div class="progress"><i id="qBar"></i></div>
+      <div id="qBody"></div>
+      <div class="err" id="quizErr"></div>
+      <div class="row">
+        <button class="btn ghost" id="prevBtn" type="button">السابق</button>
+        <button class="btn" id="nextBtn" type="button">التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="resultView" hidden>
+    <div class="banner" id="sentBanner">تم إرسال النتيجة</div>
+    <div class="card">
+      <div class="score" id="scoreLine"></div>
+      <p class="muted" id="sentBody"></p>
+      <div class="row no-print">
+        <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">افتح واتساب وابعت الرسالة</a>
+        <button class="btn ghost" id="printBtn" type="button">اطبع الشهادة</button>
+      </div>
+    </div>
+    <div id="certWrap"></div>
+    <div class="under" id="underBox"></div>
+  </section>
+</div>
+
+<script>
+const DATA = [{"src_base":10,"number":"194","head_ar":"العدد العشري: 194","head_en":"The decimal number: 194","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["11010010","11000010","11000110","10000010"],"options_en":["11010010","11000010","11000110","10000010"],"correct":1},{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["C2","D2","B2","2C"],"options_en":["C2","D2","B2","2C"],"correct":0}]},{"src_base":2,"number":"00011101","head_ar":"العدد الثنائي: 00011101","head_en":"The binary number: 00011101","parts":[{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["1D","D1","2D","0D"],"options_en":["1D","D1","2D","0D"],"correct":0},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["30","45","13","29"],"options_en":["30","45","13","29"],"correct":3}]},{"src_base":2,"number":"11010110","head_ar":"العدد الثنائي: 11010110","head_en":"The binary number: 11010110","parts":[{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["D6","6D","C6","E6"],"options_en":["D6","6D","C6","E6"],"correct":0},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["215","198","230","214"],"options_en":["215","198","230","214"],"correct":3}]},{"src_base":2,"number":"00111100","head_ar":"العدد الثنائي: 00111100","head_en":"The binary number: 00111100","parts":[{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["4C","2C","C3","3C"],"options_en":["4C","2C","C3","3C"],"correct":3},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["61","76","60","44"],"options_en":["61","76","60","44"],"correct":2}]},{"src_base":10,"number":"246","head_ar":"العدد العشري: 246","head_en":"The decimal number: 246","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["11110110","10110110","11110010","11100110"],"options_en":["11110110","10110110","11110010","11100110"],"correct":0},{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["F6","E6","06","6F"],"options_en":["F6","E6","06","6F"],"correct":0}]},{"src_base":10,"number":"138","head_ar":"العدد العشري: 138","head_en":"The decimal number: 138","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["10001110","10001010","10011010","11001010"],"options_en":["10001110","10001010","10011010","11001010"],"correct":1},{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["9A","A8","8A","7A"],"options_en":["9A","A8","8A","7A"],"correct":2}]},{"src_base":10,"number":"172","head_ar":"العدد العشري: 172","head_en":"The decimal number: 172","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["11101100","10101100","10111100","10101000"],"options_en":["11101100","10101100","10111100","10101000"],"correct":1},{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["BC","AC","9C","CA"],"options_en":["BC","AC","9C","CA"],"correct":1}]},{"src_base":2,"number":"00101010","head_ar":"العدد الثنائي: 00101010","head_en":"The binary number: 00101010","parts":[{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["A2","1A","2A","3A"],"options_en":["A2","1A","2A","3A"],"correct":2},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["26","42","43","58"],"options_en":["26","42","43","58"],"correct":1}]},{"src_base":10,"number":"73","head_ar":"العدد العشري: 73","head_en":"The decimal number: 73","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["00001001","01001001","01011001","01001101"],"options_en":["00001001","01001001","01011001","01001101"],"correct":1},{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["39","49","59","94"],"options_en":["39","49","59","94"],"correct":1}]},{"src_base":16,"number":"5A","head_ar":"العدد الست عشري: 5A","head_en":"The hexadecimal number: 5A","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["01111010","01010010","01011000","01011010"],"options_en":["01111010","01010010","01011000","01011010"],"correct":3},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["91","90","74","106"],"options_en":["91","90","74","106"],"correct":1}]},{"src_base":16,"number":"7C","head_ar":"العدد الست عشري: 7C","head_en":"The hexadecimal number: 7C","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["01111100","01110100","01011100","01111110"],"options_en":["01111100","01110100","01011100","01111110"],"correct":0},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["108","140","124","125"],"options_en":["108","140","124","125"],"correct":2}]},{"src_base":10,"number":"38","head_ar":"العدد العشري: 38","head_en":"The decimal number: 38","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["00100010","00100110","00110110","01100110"],"options_en":["00100010","00100110","00110110","01100110"],"correct":1},{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["16","26","62","36"],"options_en":["16","26","62","36"],"correct":1}]},{"src_base":16,"number":"C8","head_ar":"العدد الست عشري: C8","head_en":"The hexadecimal number: C8","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["11000000","11001000","11101000","11001010"],"options_en":["11000000","11001000","11101000","11001010"],"correct":1},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["216","184","200","201"],"options_en":["216","184","200","201"],"correct":2}]},{"src_base":16,"number":"3F","head_ar":"العدد الست عشري: 3F","head_en":"The hexadecimal number: 3F","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["00011111","00111101","00111111","00110111"],"options_en":["00011111","00111101","00111111","00110111"],"correct":2},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["79","63","64","47"],"options_en":["79","63","64","47"],"correct":1}]},{"src_base":10,"number":"101","head_ar":"العدد العشري: 101","head_en":"The decimal number: 101","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["01100001","01100101","00100101","01110101"],"options_en":["01100001","01100101","00100101","01110101"],"correct":1},{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["55","56","65","75"],"options_en":["55","56","65","75"],"correct":2}]},{"src_base":16,"number":"6E","head_ar":"العدد الست عشري: 6E","head_en":"The hexadecimal number: 6E","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["01101110","01001110","01101100","01100110"],"options_en":["01101110","01001110","01101100","01100110"],"correct":0},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["94","110","126","111"],"options_en":["94","110","126","111"],"correct":1}]},{"src_base":2,"number":"10011001","head_ar":"العدد الثنائي: 10011001","head_en":"The binary number: 10011001","parts":[{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["9A","99","89","A9"],"options_en":["9A","99","89","A9"],"correct":1},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["137","169","153","154"],"options_en":["137","169","153","154"],"correct":2}]},{"src_base":16,"number":"B3","head_ar":"العدد الست عشري: B3","head_en":"The hexadecimal number: B3","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["10111011","10110001","10110011","10010011"],"options_en":["10111011","10110001","10110011","10010011"],"correct":2},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["180","195","163","179"],"options_en":["180","195","163","179"],"correct":3}]},{"src_base":2,"number":"01110101","head_ar":"العدد الثنائي: 01110101","head_en":"The binary number: 01110101","parts":[{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["85","75","65","57"],"options_en":["85","75","65","57"],"correct":1},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["101","117","133","118"],"options_en":["101","117","133","118"],"correct":1}]},{"src_base":16,"number":"E5","head_ar":"العدد الست عشري: E5","head_en":"The hexadecimal number: E5","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["11100111","11100101","11000101","11101101"],"options_en":["11100111","11100101","11000101","11101101"],"correct":1},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["213","229","230","245"],"options_en":["213","229","230","245"],"correct":1}]},{"src_base":16,"number":"A7","head_ar":"العدد الست عشري: A7","head_en":"The hexadecimal number: A7","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["10100101","10100111","10000111","10101111"],"options_en":["10100101","10100111","10000111","10101111"],"correct":1},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["168","151","183","167"],"options_en":["168","151","183","167"],"correct":3}]},{"src_base":16,"number":"2F","head_ar":"العدد الست عشري: 2F","head_en":"The hexadecimal number: 2F","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["00101101","00101111","00100111","00001111"],"options_en":["00101101","00101111","00100111","00001111"],"correct":1},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["63","31","48","47"],"options_en":["63","31","48","47"],"correct":3}]},{"src_base":2,"number":"11100010","head_ar":"العدد الثنائي: 11100010","head_en":"The binary number: 11100010","parts":[{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["2E","E2","D2","F2"],"options_en":["2E","E2","D2","F2"],"correct":1},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["226","242","227","210"],"options_en":["226","242","227","210"],"correct":0}]},{"src_base":16,"number":"9D","head_ar":"العدد الست عشري: 9D","head_en":"The hexadecimal number: 9D","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["10010101","10011111","10011101","10111101"],"options_en":["10010101","10011111","10011101","10111101"],"correct":2},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["141","157","158","173"],"options_en":["141","157","158","173"],"correct":1}]},{"src_base":2,"number":"01010011","head_ar":"العدد الثنائي: 01010011","head_en":"The binary number: 01010011","parts":[{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["53","63","43","35"],"options_en":["53","63","43","35"],"correct":0},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["84","99","83","67"],"options_en":["84","99","83","67"],"correct":2}]},{"src_base":2,"number":"10101111","head_ar":"العدد الثنائي: 10101111","head_en":"The binary number: 10101111","parts":[{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["BF","FA","AF","9F"],"options_en":["BF","FA","AF","9F"],"correct":2},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["191","175","176","159"],"options_en":["191","175","176","159"],"correct":1}]},{"src_base":10,"number":"211","head_ar":"العدد العشري: 211","head_en":"The decimal number: 211","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["11010111","11000011","11010011","10010011"],"options_en":["11010111","11000011","11010011","10010011"],"correct":2},{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["E3","C3","D3","3D"],"options_en":["E3","C3","D3","3D"],"correct":2}]},{"src_base":2,"number":"11000011","head_ar":"العدد الثنائي: 11000011","head_en":"The binary number: 11000011","parts":[{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["B3","C3","3C","D3"],"options_en":["B3","C3","3C","D3"],"correct":1},{"base":"dec","label_ar":"إلى النظام العشري","label_en":"To decimal","options":["195","196","179","211"],"options_en":["195","196","179","211"],"correct":0}]},{"src_base":10,"number":"118","head_ar":"العدد العشري: 118","head_en":"The decimal number: 118","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["00110110","01110010","01100110","01110110"],"options_en":["00110110","01110010","01100110","01110110"],"correct":3},{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["76","66","67","86"],"options_en":["76","66","67","86"],"correct":0}]},{"src_base":10,"number":"55","head_ar":"العدد العشري: 55","head_en":"The decimal number: 55","parts":[{"base":"bin","label_ar":"إلى النظام الثنائي","label_en":"To binary","options":["01110111","00110111","00110011","00100111"],"options_en":["01110111","00110111","00110011","00100111"],"correct":1},{"base":"hex","label_ar":"إلى النظام الست عشري","label_en":"To hexadecimal","options":["73","37","47","27"],"options_en":["73","37","47","27"],"correct":1}]}];
+const TEACHER_PHONE = "201508882985";
+const EMBLEM = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" role=\"img\" aria-label=\"Dawood Academy\">\n  <rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#0b1f3a\"/>\n  <path d=\"M32 14 56 25 32 36 8 25Z\" fill=\"#c9a227\"/>\n  <path d=\"M18 29v11c0 4.4 6.3 8 14 8s14-3.6 14-8V29l-14 6.5Z\" fill=\"#e0b83a\" opacity=\".92\"/>\n  <path d=\"M54 26v13\" stroke=\"#c9a227\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <circle cx=\"54\" cy=\"42\" r=\"3\" fill=\"#c9a227\"/>\n</svg>";
+const BASES = { ar:{bin:"الثنائي", hex:"الست عشري", dec:"العشري"}, en:{bin:"Binary", hex:"Hexadecimal", dec:"Decimal"} };
+const MSG_BASE = { bin:"ثنائي", hex:"ست عشري", dec:"عشري" };
+
+const T = {
+  ar:{
+    academy:"أكاديمية داود", teacher:"مستر أحمد محمد داود",
+    startTitle:"اختبار التحويل بين الأنظمة",
+    startLead:"٣٠ سؤالاً في التحويل بين الأنظمة الثنائي والعشري والست عشري.",
+    startCardTitle:"قبل ما تبدأ",
+    rule1:"٣٠ سؤالاً، وكل سؤال فيه اختياران: واحد لكل نظام مطلوب التحويل إليه.",
+    rule2:"اكتب اسمك ورقم موبايلك، والنتيجة تتبعت لمستر أحمد على واتساب في آخر الاختبار.",
+    rule3:"مفيش تصحيح ولا درجة ولا شرح أثناء الحل. النتيجة تظهر في آخر الاختبار بس.",
+    rule4:"٨٠٪ أو أكتر = شهادة.",
+    nameLabel:"الاسم", phoneLabel:"رقم الموبايل", namePh:"اكتب اسمك", phonePh:"01xxxxxxxxx",
+    startBtn:"ابدأ الاختبار",
+    nameErr:"اكتب اسمك الأول.", phoneErr:"اكتب رقم موبايل صحيح.",
+    qOf:(a,b)=>"السؤال "+a+" من "+b, answered:(a,b)=>a+" / "+b+" اتحلّ",
+    prev:"السابق", next:"التالي", submit:"إرسال النتيجة",
+    chooseBoth:"اختار إجابة واحدة في كل نظام قبل ما تكمل.",
+    toBase:(l)=>"إلى النظام "+l, sub:"اختار التحويل الصحيح لكل نظام.",
+    sentBanner:"تم إرسال النتيجة", sentBody:"اتفتح واتساب برسالة فيها اسمك ورقمك وإجاباتك، ابعتها لمستر أحمد. لو الواتساب مفتحش، اضغط الزرار الأخضر.",
+    waBtn:"افتح واتساب وابعت الرسالة", printBtn:"اطبع الشهادة",
+    score:(c,t,p)=>"نتيجتك: "+c+" من "+t+" ("+p+"٪)",
+    underTitle:"النتيجة اتبعتت", under:"تم إرسال النتيجة، ودرجتك أقل من ٨٠٪، فمفيش شهادة المرة دي.",
+    certKicker:"Daoud Academy", certTitle:"شهادة تقدير", certLead:"تشهد أكاديمية داود بأن",
+    certDone:"قد اجتاز اختبار", certExam:"التحويل بين الأنظمة (ثنائي - عشري - ست عشري)",
+    certScore:(p)=>"بنتيجة "+p+"٪", certDate:(d)=>"التاريخ: "+d,
+    msgTitle:"نتيجة اختبار التحويل بين الأنظمة", msgName:"الاسم", msgPhone:"الموبايل", msgScore:"النتيجة", msgAns:"الإجابات", msgNone:"—"
+  },
+  en:{
+    academy:"Daoud Academy", teacher:"Mr. Ahmed Mohamed Daoud",
+    startTitle:"Number Base Conversion Test",
+    startLead:"30 questions on converting between binary, decimal and hexadecimal.",
+    startCardTitle:"Before you start",
+    rule1:"30 questions. Each one has two choices: one for each system you convert to.",
+    rule2:"Enter your name and mobile number. Your result goes to Mr. Ahmed on WhatsApp at the end.",
+    rule3:"No correction, no score and no explanation while you answer. The result appears only at the end.",
+    rule4:"80% or above gets a certificate.",
+    nameLabel:"Name", phoneLabel:"Mobile number", namePh:"Enter your name", phonePh:"01xxxxxxxxx",
+    startBtn:"Start the test",
+    nameErr:"Enter your name first.", phoneErr:"Enter a valid mobile number.",
+    qOf:(a,b)=>"Question "+a+" of "+b, answered:(a,b)=>a+" / "+b+" answered",
+    prev:"Back", next:"Next", submit:"Send result",
+    chooseBoth:"Choose one answer in each system before you continue.",
+    toBase:(l)=>"To "+l.toLowerCase(), sub:"Choose the correct conversion for each system.",
+    sentBanner:"Result sent", sentBody:"WhatsApp opened with a message carrying your name, your number and your answers. Send it to Mr. Ahmed. If WhatsApp did not open, press the green button.",
+    waBtn:"Open WhatsApp and send", printBtn:"Print certificate",
+    score:(c,t,p)=>"Your score: "+c+" of "+t+" ("+p+"%)",
+    underTitle:"Result sent", under:"The result has been sent. Your score is under 80%, so there is no certificate this time.",
+    certKicker:"Daoud Academy", certTitle:"Certificate of Achievement", certLead:"This certifies that",
+    certDone:"has passed the test", certExam:"Number Base Conversion (binary - decimal - hexadecimal)",
+    certScore:(p)=>"with a score of "+p+"%", certDate:(d)=>"Date: "+d,
+    msgTitle:"Number Base Conversion test result", msgName:"Name", msgPhone:"Mobile", msgScore:"Score", msgAns:"Answers", msgNone:"—"
+  }
+};
+
+let lang = "ar";
+let student = { name:"", phone:"" };
+let answers = DATA.map(() => [null, null]);
+let qi = 0;
+let done = false;
+
+const $ = (id) => document.getElementById(id);
+
+function t(){ return T[lang]; }
+function applyStatic(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = t().startTitle + " - " + t().academy;
+  $("langBtn").textContent = lang === "ar" ? "English" : "العربية";
+  const map = {
+    startTitle:"startTitle", startLead:"startLead", startCardTitle:"startCardTitle",
+    rule1:"rule1", rule2:"rule2", rule3:"rule3", rule4:"rule4",
+    nameLabel:"nameLabel", phoneLabel:"phoneLabel", startBtn:"startBtn",
+    prevBtn:"prev", nextBtn:"next", sentBanner:"sentBanner", sentBody:"sentBody",
+    waBtn:"waBtn", printBtn:"printBtn"
+  };
+  for (const id in map){ const el = $(id); if (el) el.textContent = t()[map[id]]; }
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t()[el.dataset.i18n]; });
+  $("nameInput").placeholder = t().namePh;
+  $("phoneInput").placeholder = t().phonePh;
+}
+
+function headParts(h){
+  const i = h.indexOf(":");
+  return i > 0 ? [h.slice(0, i+1), h.slice(i+1).trim()] : ["", h];
+}
+
+function renderQuestion(){
+  const q = DATA[qi];
+  const head = lang === "ar" ? q.head_ar : q.head_en;
+  const [label, num] = headParts(head);
+  let html = '<div class="prompt"><span class="plabel">' + label + '</span><span class="num">' + num + '</span></div>';
+  html += '<p class="qsub">' + t().sub + '</p>';
+  q.parts.forEach((p, pi) => {
+    const opts = lang === "ar" ? p.options : p.options_en;
+    const baseName = BASES[lang][p.base];
+    html += '<fieldset><legend>' + t().toBase(baseName) + '</legend>';
+    opts.forEach((o, oi) => {
+      const checked = answers[qi][pi] === oi ? ' checked' : '';
+      const sel = answers[qi][pi] === oi ? ' sel' : '';
+      html += '<label class="opt' + sel + '"><input type="radio" name="q' + qi + 'p' + pi + '" value="' + oi + '"' + checked + '><span class="val">' + o + '</span></label>';
+    });
+    html += '</fieldset>';
+  });
+  $("qBody").innerHTML = html;
+  $("qCounter").textContent = t().qOf(qi + 1, DATA.length);
+  const solved = answers.filter(a => a[0] !== null && a[1] !== null).length;
+  $("qAnswered").textContent = t().answered(solved, DATA.length);
+  $("qBar").style.width = ((qi + 1) / DATA.length * 100) + "%";
+  $("prevBtn").style.visibility = qi === 0 ? "hidden" : "visible";
+  $("nextBtn").textContent = qi === DATA.length - 1 ? t().submit : t().next;
+  $("quizErr").classList.remove("show");
+  $("qBody").querySelectorAll("input[type=radio]").forEach(inp => {
+    inp.addEventListener("change", () => {
+      const pi = Number(inp.name.slice(inp.name.indexOf("p") + 1));
+      answers[qi][pi] = Number(inp.value);
+      const solvedNow = answers.filter(a => a[0] !== null && a[1] !== null).length;
+      $("qAnswered").textContent = t().answered(solvedNow, DATA.length);
+      $("qBody").querySelectorAll(".opt").forEach(l => l.classList.remove("sel"));
+      $("qBody").querySelectorAll("input:checked").forEach(c => c.closest(".opt").classList.add("sel"));
+    });
+  });
+  window.scrollTo(0, 0);
+}
+
+function score(){
+  let c = 0;
+  DATA.forEach((q, i) => q.parts.forEach((p, pi) => { if (answers[i][pi] === p.correct) c++; }));
+  const total = DATA.reduce((n, q) => n + q.parts.length, 0);
+  return { correct: c, total, pct: Math.round(c / total * 100) };
+}
+
+function buildMessage(){
+  const s = score();
+  const lines = [];
+  lines.push(t().msgTitle);
+  lines.push(t().msgName + ": " + student.name);
+  lines.push(t().msgPhone + ": " + student.phone);
+  lines.push(t().msgScore + ": " + s.correct + " / " + s.total + " (" + s.pct + "%)");
+  lines.push("");
+  lines.push(t().msgAns + ":");
+  DATA.forEach((q, i) => {
+    const bits = q.parts.map((p, pi) => {
+      const opts = lang === "ar" ? p.options : p.options_en;
+      const pick = answers[i][pi];
+      const name = MSG_BASE[p.base];
+      return name + ": " + (pick === null ? t().msgNone : opts[pick]);
+    });
+    lines.push((i + 1) + ") " + q.head_ar + " - " + bits.join(" | "));
+  });
+  return lines.join("\n");
+}
+
+function showResult(openWa){
+  const s = score();
+  const msg = buildMessage();
+  const url = "https://wa.me/" + TEACHER_PHONE + "?text=" + encodeURIComponent(msg);
+  $("waBtn").href = url;
+  $("sentBanner").textContent = t().sentBanner;
+  $("sentBody").textContent = t().sentBody;
+  $("scoreLine").textContent = t().score(s.correct, s.total, s.pct);
+  const d = new Date();
+  const dateStr = lang === "ar" ? d.toLocaleDateString("ar-EG") : d.toLocaleDateString("en-GB");
+  if (s.pct >= 80){
+    $("certWrap").innerHTML =
+      '<div class="cert" id="cert"><div class="cert-inner">' +
+      '<div class="cert-top"><span class="emblem">' + EMBLEM + '</span><span>' + t().academy + '</span></div>' +
+      '<div class="kicker">' + t().certKicker + '</div>' +
+      '<h2>' + t().certTitle + '</h2>' +
+      '<p class="cert-lead">' + t().certLead + '</p>' +
+      '<div class="cert-name">' + student.name + '</div>' +
+      '<p class="cert-lead">' + t().certDone + '</p>' +
+      '<div class="cert-exam">' + t().certExam + '</div>' +
+      '<div class="cert-score">' + t().certScore(s.pct) + '</div>' +
+      '<div class="cert-foot"><span>' + t().certDate(dateStr) + '</span><span>' + t().teacher + '</span></div>' +
+      '</div></div>';
+    $("underBox").style.display = "none";
+    $("printBtn").style.display = "";
+  } else {
+    $("certWrap").innerHTML = "";
+    $("underBox").style.display = "";
+    $("underBox").innerHTML = "<b>" + t().underTitle + "</b><br>" + t().under;
+    $("printBtn").style.display = "none";
+  }
+  $("quizView").hidden = true;
+  $("resultView").hidden = false;
+  done = true;
+  window.scrollTo(0, 0);
+  if (openWa) { try { window.open(url, "_blank"); } catch (e) {} }
+}
+
+$("langBtn").addEventListener("click", () => {
+  lang = lang === "ar" ? "en" : "ar";
+  applyStatic();
+  if (!done) { if (!$("quizView").hidden) renderQuestion(); }
+  else showResult(false);
+});
+
+$("startBtn").addEventListener("click", () => {
+  const name = $("nameInput").value.trim();
+  const phone = $("phoneInput").value.replace(/[^0-9+]/g, "");
+  if (name.length < 2){ $("startErr").textContent = t().nameErr; $("startErr").classList.add("show"); return; }
+  if (phone.replace(/\+/g, "").length < 10){ $("startErr").textContent = t().phoneErr; $("startErr").classList.add("show"); return; }
+  $("startErr").classList.remove("show");
+  student.name = name; student.phone = phone;
+  $("startView").hidden = true;
+  $("quizView").hidden = false;
+  qi = 0;
+  renderQuestion();
+});
+
+$("prevBtn").addEventListener("click", () => { if (qi > 0){ qi--; renderQuestion(); } });
+
+$("nextBtn").addEventListener("click", () => {
+  const a = answers[qi];
+  if (a[0] === null || a[1] === null){
+    $("quizErr").textContent = t().chooseBoth;
+    $("quizErr").classList.add("show");
+    return;
+  }
+  if (qi < DATA.length - 1){ qi++; renderQuestion(); }
+  else showResult(true);
+});
+
+$("printBtn").addEventListener("click", () => window.print());
+
+applyStatic();
+</script>
+</body>
+</html>
