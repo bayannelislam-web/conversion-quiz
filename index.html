@@ -298,7 +298,7 @@ function renderQuestion(){
   const q = DATA[qi];
   const head = lang === "ar" ? q.head_ar : q.head_en;
   const [label, num] = headParts(head);
-  let html = '<div class="prompt"><span class="plabel">' + label + '</span><span class="num">' + num + '</span></div>';
+  let html = '<div class="prompt"><span class="plabel">' + label + '</span> <span class="num">' + num + '</span></div>';
   html += '<p class="qsub">' + t().sub + '</p>';
   q.parts.forEach((p, pi) => {
     const opts = lang === "ar" ? p.options : p.options_en;
@@ -369,7 +369,7 @@ function showResult(openWa){
   $("sentBody").textContent = t().sentBody;
   $("scoreLine").textContent = t().score(s.correct, s.total, s.pct);
   const d = new Date();
-  const dateStr = lang === "ar" ? d.toLocaleDateString("ar-EG") : d.toLocaleDateString("en-GB");
+  const dateStr = lang === "ar" ? d.toLocaleDateString("ar-EG-u-nu-latn") : d.toLocaleDateString("en-GB");
   if (s.pct >= 80){
     $("certWrap").innerHTML =
       '<div class="cert" id="cert"><div class="cert-inner">' +
